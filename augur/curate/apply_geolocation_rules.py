@@ -97,8 +97,10 @@ def get_annotated_geolocation(geolocation_rules, raw_geolocation, case_sensitive
     current_rules = geolocation_rules
     # Traverse the geolocation rules based using the rule_traversal values
     for field_value in rule_traversal:
-        # Use lowercase for field_value for case-insensitive rule matching
-        current_rules = current_rules.get(field_value.lower())
+        # Match case-sensitively when --case-sensitive is set, otherwise lowercase
+        # both the rule keys (stored in load_geolocation_rules) and the input value.
+        lookup_value = field_value if case_sensitive else field_value.lower()
+        current_rules = current_rules.get(lookup_value)
         # If we hit `None`, then we know there are no matching rules, so stop the rule traversal
         if current_rules is None:
             break

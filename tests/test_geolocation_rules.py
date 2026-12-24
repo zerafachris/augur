@@ -1,5 +1,55 @@
+import os
 import pytest
 import pandas as pd
+
+from augur.curate.apply_geolocation_rules import (
+    get_annotated_geolocation,
+    load_geolocation_rules,
+)
+
+
+def test_case_sensitive_matching(tmp_path):
+    """
+    Regression test for #2083: `--case-sensitive` must match using the exact
+    casing of the rules, not the inverted behaviour where an upper-cased rule
+    silently stopped matching while a lower-cased rule matched everything.
+    """
+    rules_file = tmp_path / "rules.tsv"
+    rules_file.write_text(
+        "North America/USA/California/*\tNorth America/USA/California/Los Angeles\n"
+    )
+
+    # Case-sensitive: an exact-case rule must match an exact-case input.
+    rules_cs = load_geolocation_rules(str(rules_file), case_sensitive=True)
+    assert (
+        get_annotated_geolocation(
+            rules_cs,
+            ["North America", "USA", "California", "Los Angeles"],
+            case_sensitive=True,
+        )
+        == ("North America", "USA", "California", "Los Angeles")
+    )
+    # Case-sensitive: a mismatched-case input must NOT match.
+    assert (
+        get_annotated_geolocation(
+            rules_cs,
+            ["North America", "USA", "california", "Los Angeles"],
+            case_sensitive=True,
+        )
+        is None
+    )
+
+    # Case-insensitive: mismatched-case input still matches (unchanged behaviour).
+    rules_ci = load_geolocation_rules(str(rules_file), case_sensitive=False)
+    assert (
+        get_annotated_geolocation(
+            rules_ci,
+            ["North America", "USA", "california", "Los Angeles"],
+            case_sensitive=False,
+        )
+        == ("North America", "USA", "California", "Los Angeles")
+    )
+
 
 @pytest.fixture
 def geolocation_rules():
