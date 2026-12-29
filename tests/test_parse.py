@@ -32,6 +32,15 @@ class TestParse:
         assert(parse.fix_dates(malformed_date)) == malformed_date
         assert "WARNING" in capsys.readouterr().err
 
+    def test_fix_dates_never_crashes_on_invalid_dates(self, capsys):
+        # Regression test for #1669: invalid dates like "0" and "99999" must not
+        # crash; fix_dates should return the input and warn instead.
+        for invalid in ["0", "99999"]:
+            result = parse.fix_dates(invalid)
+            assert result == invalid, f"fix_dates({invalid!r}) returned {result!r}"
+            err = capsys.readouterr().err
+            assert "WARNING" in err, f"no warning emitted for {invalid!r}"
+
     def test_prettify(self):
         # test trim
         trim_string = "trim_here"
