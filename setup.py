@@ -76,7 +76,7 @@ setuptools.setup(
         'dev': [
             "cram >=0.7",
             "backports.zstd; python_version < '3.14'",
-            "deepdiff >=4.3.2, <8.0.0",
+            "deepdiff[cli] >=5.2.0, <8.0.0",
             "flake8 >=7.0.0, <8",
             "freezegun >=0.3.15",
             "mypy >=1.18.1",

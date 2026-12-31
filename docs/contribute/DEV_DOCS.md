@@ -85,7 +85,7 @@ To compare trees with stochastic branch lengths:
 1. provide a fixed random seed to the tree builder executable (e.g., `--tree-builder-args "-seed 314159"` for the “iqtree” method of augur tree)
 2. use `scripts/diff_trees.py` instead of `diff` and optionally provide a specific number to  `--significant-digits` to limit the precision that should be considered in the diff
 
-To compare JSON outputs with stochastic numerical values, use `scripts/diff_jsons.py` with the appropriate `--significant-digits` argument.
+To compare JSON outputs with stochastic numerical values, use the `deep diff` CLI (DeepDiff >=5.2.0) with the appropriate `--significant-digits` argument.
 
 Both tree and JSON comparison scripts rely on [deepdiff](https://deepdiff.readthedocs.io/en/latest/) for underlying comparisons.
 
