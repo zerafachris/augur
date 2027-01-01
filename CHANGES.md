@@ -2,6 +2,12 @@
 
 ## __NEXT__
 
+### Bug fixes
+
+* parse: Do not crash on invalid dates such as "0" and "99999"; instead return the input date with a warning when `--fix-dates` cannot parse it. [#1669][] @zerafachris
+
+[#1669]: https://github.com/nextstrain/augur/issues/1669
+
 
 ## 35.0.0 (30 December 2026)
 

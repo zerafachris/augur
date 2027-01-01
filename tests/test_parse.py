@@ -32,6 +32,12 @@ class TestParse:
         assert(parse.fix_dates(malformed_date)) == malformed_date
         assert "WARNING" in capsys.readouterr().err
 
+        # Numeric-looking but invalid dates (e.g. "0", "99999") must not crash;
+        # they should be returned as-is with a warning (see issue #1669).
+        for invalid_numeric_date in ("0", "99999"):
+            assert(parse.fix_dates(invalid_numeric_date)) == invalid_numeric_date
+            assert "WARNING" in capsys.readouterr().err
+
     def test_prettify(self):
         # test trim
         trim_string = "trim_here"

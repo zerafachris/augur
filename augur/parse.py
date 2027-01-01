@@ -48,7 +48,7 @@ def fix_dates(d: str, dayfirst: bool = True) -> str:
         # date format (e.g., "2020-XX-XX"), let the user know.
         try:
             parsed_date = get_numerical_date_from_value(d, "%Y-%m-%d")
-        except ValueError:
+        except (ValueError, AugurError):
             parsed_date = None
 
         if parsed_date is None:
