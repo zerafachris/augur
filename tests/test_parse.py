@@ -32,6 +32,13 @@ class TestParse:
         assert(parse.fix_dates(malformed_date)) == malformed_date
         assert "WARNING" in capsys.readouterr().err
 
+        # Invalid dates that pandas cannot parse and that are not valid
+        # ambiguous dates must be returned as-is with a warning, never crash.
+        # Regression test for https://github.com/nextstrain/augur/issues/1669
+        for invalid_date in ["0", "99999"]:
+            assert parse.fix_dates(invalid_date) == invalid_date
+            assert "WARNING" in capsys.readouterr().err
+
     def test_prettify(self):
         # test trim
         trim_string = "trim_here"
